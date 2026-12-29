@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10171f">
+<title>UT-WTC</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#10161e;--panel:#1b242f;--edge:#303e4d;--ink:#f3f6fa;--muted:#aab7c7;--red:#ef503c;--cyan:#68cef7}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI","Microsoft YaHei",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button,a{display:inline-flex;gap:8px;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+button{border:0;background:none;padding:0;font-size:.9rem}button:disabled{opacity:.5;cursor:default}
+a{color:inherit;text-decoration:none}a:hover,button:not(:disabled):hover{color:white}
+svg{height:19px;width:19px;flex-shrink:0;vertical-align:middle}
+h1,h2,h3,p{margin:0}h2{font-size:1.16rem}h3{font-size:1.04rem}
+.wrap{width:min(1640px,96%);margin:auto}
+header{background:#10161ef7;border-bottom:1px solid #ffffff15}
+.bar,.brand,nav,.hero .wrap,.countries .wrap,#types,.tools,.group,.sidehead,.row,.item,.remaining,.forecast,.modalhead,.meta,#route label,.plan{display:flex;align-items:center}
+.bar{height:66px;gap:26px;color:#c0cbd8}
+.brand{color:#fff;gap:10px;white-space:nowrap}
+.brand svg{width:49px;height:36px}
+.brand b{font:normal 1.4rem/.98 Impact,'Arial Narrow',sans-serif;letter-spacing:.25px;transform:scaleX(.95);transform-origin:left}
+.brand em{font-style:normal;color:var(--red)}
+nav{height:100%;gap:32px;margin-left:14px}
+nav button{height:100%;font-size:.96rem;position:relative}
+.current{color:white;font-weight:600}
+.current:after,#nations [aria-pressed=true]:after,#types [aria-pressed=true]:after{content:"";position:absolute;bottom:0;height:3px;left:0;right:0;background:var(--red)}
+#help{margin-left:auto}#wiki{font-size:.9rem;padding-left:24px;border-left:1px solid #39414b}
+.countries{background:#19222d;border-block:1px solid #ffffff12}
+.countries .wrap{overflow:auto;scrollbar-width:none}
+#nations button{position:relative;gap:10px;height:65px;flex:1;min-width:95px;font-size:1rem;color:#bcc7d4}
+.flag{width:30px;height:20px;border-radius:2px;box-shadow:0 1px 4px #0004}
+#nations button:hover,#types button:hover{background:#ffffff07;color:#fff}
+#nations [aria-pressed=true]{background:linear-gradient(#ed503c08,#ed503c25);font-weight:bold;color:#fff}
+.library{min-width:0}
+#types{height:54px;gap:clamp(15px,2.3vw,35px);border-bottom:1px solid var(--edge);overflow-x:auto;scrollbar-width:none}
+#types button{position:relative;height:100%;padding:0 5px;color:var(--muted);font-size:1rem;white-space:nowrap;gap:9px}
+#types svg{width:32px;height:24px}
+#types [aria-pressed=true]{color:#fff;font-weight:bold}
+#types [aria-pressed=true] svg{color:var(--red)}
+.tools{gap:12px;margin:21px 0 22px;color:var(--muted)}
+.search,.rank,#all,.field,#planName{display:flex;border-radius:6px;align-items:center;border:1px solid #364252;background:#19222d;gap:10px;height:42px;padding:0 14px;font-size:.91rem}
+.search{flex:1;min-width:0}
+input,select{min-width:0;width:100%;background:transparent;outline:none;border:0;padding:0;color:var(--ink)}
+input::placeholder{color:#93a1b3}
+.search:focus-within,.field:focus-within,.rank:focus-within,#planName:focus{border-color:var(--cyan)}
+.rank{position:relative;padding:0;min-width:138px}
+.rank svg{position:absolute;right:12px;pointer-events:none;width:16px}
+select{appearance:none;padding:0 38px 0 15px;height:100%;cursor:pointer}option{background:var(--panel)}
+#all{gap:8px;color:#d8e0eb}#all:hover{background:#283340}
+.thumb{display:grid;position:relative;place-items:center;min-height:0;width:100%;flex:1}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .2s}
+.thumb svg{display:none;color:#8597ab;width:54%;height:70%;position:absolute}
+.thumb .unavailable{display:none}.thumb .unavailable+svg{display:block}
+.rp{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:.91rem;color:var(--cyan);white-space:nowrap}
+.rp svg{width:16px;height:16px}
+aside{background:var(--panel);border:1px solid var(--edge);border-radius:10px;box-shadow:0 4px 18px #0002;position:sticky;top:14px;overflow:auto;max-height:calc(100vh - 28px);scrollbar-width:thin}
+.sidehead{height:58px;gap:10px;padding:0 21px;border-bottom:1px solid var(--edge)}
+.sidehead>svg{color:var(--red);width:22px;height:22px}
+#count{font-size:.8rem;color:#ffd2ca;background:#733e3e85;padding:1px 8px;border-radius:5px}
+#clear{margin-left:auto;color:#b5bfcb;font-size:.87rem;gap:5px}#clear svg{width:16px}
+#cart{max-height:168px;overflow:auto;scrollbar-width:thin;scrollbar-color:#4a5968 transparent;padding:0 20px;border-bottom:1px solid var(--edge);background:#18212b}
+#cart p{text-align:center;font-size:.92rem;color:var(--muted);padding:24px 0}
+.item{gap:9px;min-height:54px;padding:5px 0}
+.item+.item,.plan+.plan{border-top:1px solid var(--edge)}
+.item button:first-child{min-width:0;flex:1;justify-content:flex-start;font-weight:600;text-align:left;overflow-wrap:anywhere}
+.item button:first-child:hover{color:var(--cyan)}
+.item .thumb{flex:0 0 54px;height:35px}
+.item .rp{font-size:.84rem}.item .rp svg{display:none}
+.item button:last-child,.plan button:last-child{color:var(--muted)}
+.totals,.estimate{padding:20px 22px}
+.totals{border-bottom:1px solid var(--edge)}
+.row,.remaining{justify-content:space-between;font-size:.93rem;gap:8px;color:#bec9d6}
+.row b{color:white;font-size:1rem}.row+.row{margin-top:14px}
+.field{height:36px;width:46%;background:#101822;padding:0 11px;gap:8px}
+.field input{text-align:right;font-weight:600}
+small{font-size:.84rem;color:var(--muted);font-weight:400}
+.remaining{margin-top:16px;color:#fff}
+.remaining strong{font-size:clamp(1.4rem,2vw,1.92rem);font-weight:700;color:var(--cyan);line-height:1.2}
+.remaining small{color:inherit;font-size:1rem;font-weight:600}
+.track{height:5px;background:#344251;border-radius:5px;margin-top:11px}
+#track{height:100%;background:var(--cyan);border-radius:5px}
+.forecast{margin:21px 0;text-align:center;color:var(--muted);font-size:.9rem}
+.forecast div{width:50%}.forecast div+div{border-left:1px solid #3a4859}
+.forecast strong{display:block;font-size:1.4rem;color:var(--ink);margin-top:3px}
+.primary{width:100%;background:#dc412f;color:white;font-size:1rem;height:44px;font-weight:600;border-radius:6px}
+.primary:hover:not(:disabled){background:var(--red)}
+footer.wrap{margin:36px auto;padding:18px 0;border-top:1px solid var(--edge);color:var(--muted);font-size:.86rem}
+footer span{float:right}footer a,#content a,.empty button{color:var(--cyan)}
+.empty{padding:60px 0;text-align:center;color:var(--muted)}.empty svg{width:70px;height:60px;opacity:.5}.empty h3{margin:10px 0}
+dialog{width:min(92%,490px);background:var(--panel);border:1px solid #495869;border-radius:12px;box-shadow:0 20px 100px #0008;color:var(--ink);padding:0}
+dialog::backdrop{background:#050b13bd;backdrop-filter:blur(3px)}
+.modalhead{justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--edge)}
+#content{padding:20px 22px;max-height:68vh;overflow:auto;scrollbar-width:thin}
+#content p{margin:10px 0 18px;font-size:.93rem;color:#bfccda;line-height:1.8}
+#content p:last-child{margin-bottom:0}
+.meta{gap:10px;margin-bottom:21px;color:var(--muted)}
+#route label{gap:10px;cursor:pointer;font-size:.92rem;padding:10px 0;border-top:1px solid var(--edge)}
+#route input{width:16px;height:16px;accent-color:var(--red)}
+#route .rp{margin-left:auto}
+#addPath{margin:12px 0}.source{width:100%;font-size:.89rem}
+#planName{margin-top:10px;background:#121a24}
+.plan{padding:12px 0;justify-content:space-between;gap:10px}
+.plan button:first-child{align-items:flex-start;flex-direction:column;overflow-wrap:anywhere;text-align:left}
+#notice{display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#324150;border:1px solid #526274;border-radius:7px;box-shadow:0 5px 24px #0005;padding:11px 22px;white-space:nowrap}
+#notice.visible{display:block}#notice button{margin-left:20px;color:var(--cyan)}
+
+body{background:#162027;padding-bottom:68px}
+.bar{height:57px}
+#nations button{height:55px;font-size:.95rem}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 0 10px}
+#types{border:0;height:46px;gap:clamp(12px,1.7vw,32px)}
+#types button{font-size:.95rem;gap:7px}
+#types svg{width:30px}
+.tools{margin:0;gap:9px}
+.tools>*{height:36px;font-size:.875rem}
+.tools .search{flex:auto;width:clamp(150px,16vw,245px)}
+.tools .rank{min-width:109px}
+.tools .rank svg{right:8px}
+.tools select{padding:0 24px 0 11px}
+#all{padding:0 12px;height:36px;white-space:nowrap}
+#results{background:#222e34;border:1px solid #39484f;border-radius:4px;overflow:hidden}
+.viewport{overflow-x:auto;scrollbar-color:#596d79 #19262e}
+.board{margin:auto;position:relative;width:100%}
+.boardhead{display:grid;grid-template-columns:var(--split) auto;align-items:center;background:#36434f;height:44px;text-align:center;color:#e1e9ee}
+.boardhead b{font-weight:550;letter-spacing:.7px}
+.boardhead b+b{border-left:1px solid #82909a}
+.boardhead span{color:#e8cc8c;font-size:.9rem;margin-left:7px;letter-spacing:.2px}
+.grid{position:relative;background:#222e34}
+.grid::before{position:absolute;content:"";left:var(--split);top:0;bottom:0;width:1px;background:#526269}
+.level{position:absolute;left:0;right:0;height:39px;border-top:1px solid #526269;display:flex;align-items:center;gap:16px;padding:0 14px}
+.level:first-child{border:0}
+.level h3{color:#bcc7cd;font:600 1rem 'Segoe UI',sans-serif}
+.level button{font-size:.8rem;color:#b4c6cf;padding:4px 9px;border-radius:3px;margin-left:auto}
+.level button:hover{background:#3f525b}
+.level button[hidden]{display:none}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:#658997}
+.wires path{stroke:#658997;stroke-width:7;fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.cell{width:calc(100% / var(--cols) - 16px);left:calc(var(--cx) * 100% / var(--cols) + 8px);height:76px;position:absolute;--border:#40596a;--top:#263b48;--bottom:#324958}
+.cell.premium{--border:#514a2f;--top:#302b18;--bottom:#484024}
+.cell.squad{--border:#455f48;--top:#253a2a;--bottom:#384e38}
+.cell.special{--border:#405564;--top:#2a3943;--bottom:#344955}
+.cell.dim{opacity:.22}.cell.dim:hover{opacity:.9}
+.vehicle{width:100%;height:100%;position:relative;display:block;overflow:hidden;border:1px solid var(--border);border-radius:2px;background:linear-gradient(150deg,var(--top),var(--bottom));text-align:right;transition:filter .12s,box-shadow .15s}
+.folder .vehicle:before{content:'';position:absolute;left:0;right:0;height:4px;top:0;background:#7793a132;clip-path:polygon(0 0,23% 0,26% 100%,0 100%)}
+.folder:before{content:'';position:absolute;top:-5px;height:6px;width:30%;left:0;background:var(--border);clip-path:polygon(0 0,88% 0,100% 100%,0 100%)}
+.vehicle:hover{filter:brightness(1.19);border-color:#94aebb}
+.vehicle:focus-visible{outline:2px solid white;outline-offset:1px}
+.art{display:block;position:absolute;left:2px;bottom:1px;width:57%;height:76%;transition:transform .18s}
+.art .thumb{position:absolute;inset:0;height:100%}
+.art img{filter:drop-shadow(0 4px 3px #10161a8c)}
+.folder .art{width:58%;height:61%}
+.folder .art .thumb{width:78%;inset:auto auto 8px -2px}
+.folder .art .thumb+.thumb{left:23%;bottom:-1px;height:76%}
+.vehicle:hover .art{transform:scale(1.07)}
+.vname{position:absolute;right:8px;top:5px;max-width:calc(100% - 25px);font:600 clamp(.86rem,1.12vw,1.06rem)/1.15 'Segoe UI',sans-serif;overflow-wrap:anywhere;text-shadow:0 1px 4px #111c25,0 0 5px #13222b}
+.badge{position:absolute;bottom:6px;right:9px;color:#ecf2f4;font-size:.93rem;text-shadow:0 1px 3px #0008}
+.badge strong{font-weight:500}
+.fold{display:flex;align-items:center;gap:3px;font-size:.85rem;color:#d6e6ec}
+.fold svg{height:16px;width:16px}
+.inspect{position:absolute;top:2px;left:1px;color:#c0d3de;opacity:0;width:23px;height:23px;border-radius:3px;background:#13232980}
+.inspect svg{width:16px;height:16px}
+.cell:hover .inspect,.inspect:focus-visible{opacity:1}
+.marked{display:none}
+.chosen .vehicle{border-color:#73d8ff;box-shadow:inset 0 0 0 1px #73d8ff;background:linear-gradient(150deg,#1e4a60,#325e77)}
+.chosen .marked{display:grid;place-items:center;position:absolute;top:0;left:0;width:21px;height:21px;background:#74d4fb;color:#142637}
+.marked svg{width:16px;height:16px}
+.chosen:hover .marked{visibility:hidden}
+.portrait{display:grid;place-items:center;height:132px;margin-bottom:24px;background:#14222b}
+.portrait .thumb{height:125px}
+.member{width:100%;justify-content:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--edge);text-align:left}
+.member:hover{background:#253644}
+.member .thumb{flex:0 0 68px;height:45px}
+.member small{display:block}.member .rp{margin-left:auto}
+#pan:not([hidden]){display:flex;align-items:center;justify-content:space-between;padding:0 1px 9px;font-size:.8rem;color:var(--muted)}
+#pan button{font-weight:600;padding:5px 10px;background:#253b48;border-radius:4px;color:#cae6f6}
+#pan #panRight{background:#433c22;color:#f2d693}
+.cell .vname{z-index:1}
+.cell .inspect{z-index:2}
+.dock{position:fixed;bottom:0;left:0;right:0;background:#141d26f7;backdrop-filter:blur(12px);border-top:1px solid #455565;box-shadow:0 -5px 18px #0003;z-index:3}
+.dock .wrap,.dockval,.picked{display:flex;align-items:center;gap:9px}
+.dock .wrap{height:66px;gap:22px;font-size:.91rem;color:#b6c4d1}
+.picked svg{color:var(--red);width:22px;height:22px}
+.picked b,.dockval b{font-size:1.08rem;color:white}
+#wipe{margin-right:auto;color:var(--muted);font-size:.85rem}
+.dockval{border-left:1px solid #36424e;padding-left:24px}
+.dockval strong{font-size:1.23rem;color:var(--cyan)}
+#jump{width:auto;padding:0 24px;height:40px;white-space:nowrap}
+#calc{width:min(94%,420px)}
+#calc aside{position:relative;top:0;border:0;max-height:88vh}
+#calc .sidehead{gap:8px}#dismiss{margin-left:8px}
+#notice{bottom:84px;z-index:4}
+#route label{flex-wrap:wrap}
+footer.wrap{margin:14px auto}
+@media(max-width:1290px){.controls{flex-wrap:wrap;gap:8px}.tools .search{width:150px}#types{gap:11px}#types button{font-size:.9rem}#types svg{width:25px}.tools .rank{min-width:100px}}
+@media(max-width:1130px){.controls{display:block}.tools{margin:10px 0 4px}.tools .search{flex:1}#types{gap:26px}.dock .wrap{gap:15px}.dockval{padding-left:16px}.bar{gap:18px}}
+@media(max-width:900px){.time{display:none}#wiki{display:none}.bar{height:55px}.brand b{font-size:1.12rem}.brand svg{width:40px}nav{margin:0;gap:15px}.inspect{opacity:.83}.chosen .inspect{top:auto;bottom:0}.chosen:hover .marked{visibility:visible}.boardhead span{display:none}}
+@media(max-width:700px){.brand{gap:5px}nav{margin-left:auto}.current,#help span,#all svg{display:none}#help{margin:0}.bar{gap:10px}.brand b{font-size:1.02rem}#nations button{flex-direction:column;min-width:67px;font-size:.83rem;gap:3px;height:62px}#types{justify-content:space-between;height:54px;gap:2px}#types button{flex-direction:column;gap:0;font-size:.83rem;white-space:nowrap;padding:0 3px 6px}#types svg{width:29px}
+.tools{gap:6px;display:grid;grid-template-columns:1fr 1fr 1fr}
+.tools .search{grid-column:1/-1;width:100%}.tools .rank{min-width:0}.tools select{font-size:.83rem}#all{font-size:.83rem;padding:0 5px}
+.dock .wrap{gap:9px;font-size:.85rem}.dockval{flex-direction:column;gap:0;font-size:.78rem;padding-left:0;border:0;margin-left:auto}.dockval strong{font-size:1rem}.picked{gap:4px}.picked svg,#jump svg{display:none}#jump{padding:0 12px;font-size:.9rem}#wipe{margin:0}.flag{width:27px;height:18px}footer span{display:none}.viewport{scrollbar-width:thin}.boardhead{height:39px}.boardhead b{font-size:.91rem}}
+@media(hover:none){.inspect{opacity:.85}.chosen .inspect{top:auto;bottom:0}}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23e84632'/%3E%3Cpath d='M9 8V23Q20 40 31 23V8H25V21Q20 30 15 21V8Z' fill='white'/%3E%3C/svg%3E">
+<style>.brand b{font:900 1.5rem/1 Arial,sans-serif;letter-spacing:.7px}.modalhead h2{margin-right:auto;overflow-wrap:anywhere}.modalhead .detach{margin:0 12px}.modalhead{gap:6px}.modalhead #close{padding:5px}.badge.cost{background:#11202ee8;color:#83dbff;padding:1px 5px;border-radius:3px;font-size:.82rem}.badge.cost .fold{display:inline-flex}#mode{padding-right:26px}#content .portrait{height:95px}#content .portrait .thumb{height:92px}#addPath:disabled{display:none}</style><link rel="stylesheet" href="ui.css"></head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="55" height="40" viewBox="0 0 62 40" aria-hidden="true"><path fill="#e84632" d="M0 5h62l-5 7H43l-2 3h14l-5 6H39l-2 3h11l-5 6h-7l-5 8-5-8h-7l-5-6h11l-2-3H12l-5-6h14l-2-3H5Z"/><path fill="#fff" d="m31 6 3.2 8.1 8.8.6-6.9 5.5 2.3 8.6-7.4-4.9-7.4 4.9 2.3-8.6-6.9-5.5 8.8-.6Z"/></svg><b>UT-<em>WTC</em></b></div>
+  <nav><button class="current" id="home"><i data-icon="calc"></i>研发科技树</button><button id="plans"><i data-icon="folder"></i>我的方案</button></nav>
+  <button id="find" aria-label="全系搜索" title="全系搜索 (/)"><i data-icon="search"></i><span>全系搜索</span><kbd>/</kbd></button><button id="help" aria-label="使用说明"><i data-icon="help"></i><span>使用说明</span></button>
+  <a id="wiki" href="https://wiki.warthunder.com/" target="_blank" rel="noopener"><i data-icon="book"></i>官方 Wiki</a>
+</div></header>
+
+<div class="countries"><div class="wrap" id="nations" aria-label="选择国家"></div></div>
+<main class="wrap">
+ <section class="library">
+   <div class="controls"><div id="types" aria-label="选择载具类型"></div>
+   <div class="tools">
+    <label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="筛选当前科技树" aria-label="搜索当前系载具"></label>
+    <label class="rank" hidden><select id="rank" aria-label="筛选等级"></select><i data-icon="down"></i></label>
+    <label class="rank mode"><select id="mode" aria-label="卡片显示内容"><option value="rp">研发 RP</option><option value="rb" selected>历史 RB</option><option value="ab">街机 AB</option></select><i data-icon="down"></i></label>
+    <button id="view" aria-label="切换视图"></button><button id="all"><i data-icon="checkAll"></i><span>全选结果</span></button>
+   </div></div>
+   <section id="rail"><div id="levels"></div><button id="topSearch" hidden aria-label="全系搜索" title="全系搜索"><i data-icon="search"></i></button><button id="topReturn" hidden aria-label="返回顶部">↑ 顶部</button><button id="only" aria-pressed="false">仅看已选</button><button id="prem" title="显示或隐藏高级、特殊活动和联队载具" aria-pressed="true">高级载具</button></section><div id="pan" hidden><button id="panLeft">可研发载具</button><span>横向滑动查看</span><button id="panRight">Premium</button></div>
+   <div id="results"></div>
+ </section>
+ <dialog id="calc" aria-label="研发清单"><aside>
+  <div class="sidehead"><i data-icon="list"></i><h2>研发清单</h2><b id="count"></b><button id="undoCart" disabled>撤销</button><button id="clear"><i data-icon="trash"></i>清空</button><button id="dismiss" aria-label="收起清单"><i data-icon="x"></i></button></div>
+  <div class="calcbody"><div class="leftCart"><div id="cart"></div></div><div class="rightCart">
+  <div class="totals">
+    <div class="row"><span>所需研发点</span><b id="total"></b></div>
+    <label class="row">已投入研发点<b id="invested"></b></label>
+    <div class="remaining"><span>剩余研发点</span><strong id="remain" aria-live="polite"></strong></div>
+    <div class="track"><div id="track"></div></div>
+  </div>
+  <div class="estimate">
+    <label class="row">平均每局收益<span class="field"><input id="avg" aria-label="平均每局收益" inputmode="numeric" value="5000"><small>RP</small></span></label>
+    <label class="row">每日战斗场次<span class="field"><input id="daily" aria-label="每日战斗场次" inputmode="numeric" value="10"><small>场</small></span></label>
+    <div class="forecast"><div>预计战斗<strong id="battles"></strong></div><div>预计耗时<strong id="days"></strong></div></div>
+    <div id="eta"></div><button class="primary" id="save"><i data-icon="save"></i>保存方案</button>
+  </div>
+ </div></div></aside></dialog>
+</main>
+<footer class="wrap">数据来自 <a href="https://wiki.warthunder.com/collections/update" target="_blank" rel="noopener">War Thunder Wiki</a> · 点击左侧进度条登记已购载具，清单不自动补齐等级差额。<span>UT-WTC · 非官方工具</span></footer>
+<div class="dock"><div class="wrap">
+ <div class="picked"><i data-icon="list"></i>已选 <b id="picked">0</b> 项</div>
+ <button id="undo" disabled title="撤销上一步 (Ctrl+Z)">撤销</button><button id="wipe">清空</button>
+ <div class="dockval">剩余研发点 <strong id="dockRP"></strong></div>
+ <div class="dockval time">预计战斗 <b id="dockGames"></b></div>
+ <div class="dockval time">预计耗时 <b id="dockDays"></b></div>
+ <button class="primary" id="jump"><i data-icon="calc"></i>研发清单</button>
+</div></div>
+<dialog id="dialog" aria-labelledby="heading"><div class="modalhead"><h2 id="heading"></h2><button id="close" aria-label="关闭"><i data-icon="x"></i></button></div><div id="content"></div></dialog>
+<div role="status" id="notice" popover="manual"></div>
+<script src="catalog.js"></script><script src="app.js"></script></body></html>
