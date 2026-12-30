@@ -1,0 +1,22 @@
+name: Publish UT-WTC v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish and verify online calculator
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api -H "Accept: application/vnd.github.raw+json" "repos/$GH_REPO/contents/UT-WTC.html?ref=$GITHUB_SHA" > UT-WTC.html
+          test "$(git hash-object UT-WTC.html)" = "8f22813d251f293391834d14f9883e2ee9d91a9d"
+          gh release create v1.0.0 UT-WTC.html --target "$GITHUB_SHA" --title "UT-WTC v1.0.0 · 在线版" --notes "下载下方 Assets 中的 **UT-WTC.html**，双击即可在浏览器中使用。载具缩略图按需联网加载，无需安装或启动服务器。更新前建议导出研发方案。"
+          gh release download v1.0.0 -p UT-WTC.html -D verify
+          cmp UT-WTC.html verify/UT-WTC.html
