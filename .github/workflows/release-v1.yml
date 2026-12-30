@@ -1,4 +1,4 @@
-name: Publish UT-WTC v1.0.2
+name: Publish UT-WTC v1.0.3
 on:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ jobs:
         run: |
           set -euo pipefail
           gh api -H "Accept: application/vnd.github.raw+json" "repos/$GH_REPO/contents/UT-WTC.html?ref=$GITHUB_SHA" > UT-WTC.html
-          test "$(git hash-object UT-WTC.html)" = "123f5f5a69ccaddd84106bb3a7a890550014c10e"
+          test "$(git hash-object UT-WTC.html)" = "f546185a4b60abad0ac6d7c98aff17c1e2f55d69"
           python3 - <<'PY'
           from pathlib import Path
           script = """<script>
@@ -35,6 +35,17 @@ jobs:
           PY
           google-chrome --headless --disable-gpu --disable-dev-shm-usage --host-resolver-rules="MAP * ~NOTFOUND" --dump-dom "file://$PWD/check.html" > checked.html
           grep -q 'data-passed="yes"' checked.html
-          gh release create v1.0.2 UT-WTC.html --target "$GITHUB_SHA" --title "UT-WTC v1.0.2 · 在线版" --notes "整个详情弹窗按载具类别着色，新增活动、银狮箱与购买记录，支持按获取方式搜索。下载下方 Assets 中的 **UT-WTC.html**，双击即可在浏览器中使用。载具缩略图按需联网加载，无需安装或启动服务器。更新前建议导出研发方案。"
-          gh release download v1.0.2 -p UT-WTC.html -D verify
+          python3 -m venv checkenv
+          checkenv/bin/pip install --quiet pillow zxing-cpp
+          python3 - <<'PY'
+          from pathlib import Path
+          src=Path('UT-WTC.html').read_text()
+          Path('contact.html').write_text(src.replace('</body>',"<script>document.getElementById('contact').click()</script></body>"))
+          PY
+          for size in 390,844 1440,900; do
+            google-chrome --headless --disable-gpu --hide-scrollbars --window-size="$size" --virtual-time-budget=2000 --host-resolver-rules="MAP * ~NOTFOUND" --screenshot=shot.png "file://$PWD/contact.html"
+            checkenv/bin/python -c 'from PIL import Image; import zxingcpp; result=zxingcpp.read_barcode(Image.open("shot.png")); assert result and result.bytes == bytes([104,116,116,112,115,58,47,47,113,109,46,113,113,46,99,111,109,47,113,47,105,66,105,105,114,78,119,102,98,97]), "QQ scan failed"'
+          done
+          gh release create v1.0.3 UT-WTC.html --target "$GITHUB_SHA" --title "UT-WTC v1.0.3 · 在线版" --notes "右上角新增「联系我」，支持 QQ 扫码和复制号码。下载下方 Assets 中的 **UT-WTC.html**，双击即可在浏览器中使用。载具缩略图按需联网加载，无需安装或启动服务器。更新前建议导出研发方案。"
+          gh release download v1.0.3 -p UT-WTC.html -D verify
           cmp UT-WTC.html verify/UT-WTC.html

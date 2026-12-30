@@ -502,13 +502,37 @@ button.ownSwitch:hover,button.ownFolder:hover{filter:brightness(1.23)}
 #dialog .obtain a{display:inline-block;color:var(--accent);font-size:.88em;text-decoration:underline;text-underline-offset:3px;margin-top:5px}
 #dialog .obtain>a{margin-top:13px}
 
-.thumb>svg:only-child{display:block!important;opacity:.75}</style></head>
+.thumb>svg:only-child{display:block!important;opacity:.75}</style><style>
+#contact{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:#cde9fa;min-height:34px}
+#contact:hover{color:white}
+#contact svg{width:20px;height:20px}
+#dialog:has(.qqCard){width:min(94vw,414px)}
+#dialog:has(.qqCard) #content{max-height:78dvh;padding:14px 18px 18px}
+.qqCard{text-align:center}
+.qqFrame{width:min(100%,42dvh);aspect-ratio:770/1156;position:relative;overflow:hidden;margin:0 auto 14px;border-radius:16px;background:#272729}
+.qqFrame img{position:absolute;width:122.21%;max-width:none;height:auto;left:-11.17%;top:-38.06%;display:block}
+.qqCard p{margin:8px auto;color:#d4dfeb}
+.qqCopy{display:flex;align-items:center;justify-content:center;gap:12px}
+.qqCopy input{background:transparent;border:0;font-size:17px;color:#fff;width:114px;padding:4px;text-align:center}
+.qqCopy button{padding:8px 12px;border-radius:6px;background:#244b63;color:#daf4ff}
+@media(max-width:1230px){#wiki{display:none}}
+@media(max-width:980px){#contact span{display:none}#contact{width:32px;justify-content:center}}
+@media(max-width:440px){.bar{gap:5px}.brand svg{display:none}#plans{font-size:13px}}
+</style><style>
+#dialog:has(.qqCard){background:linear-gradient(145deg,#223449,#131d29);border-color:#46637d}
+.qqFrame{width:min(100%,45dvh,296px);aspect-ratio:1;border-radius:12px}
+.qqFrame img{inset:0;width:100%;height:100%}
+.qqCard h3{margin:0 0 14px;font-size:21px}
+.qqCard p{font-size:14px}
+.qqCopy button:hover{background:#326887}
+</style></head>
 <body>
 <header><div class="wrap bar">
   <div class="brand"><svg width="55" height="40" viewBox="0 0 62 40" aria-hidden="true"><path fill="#e84632" d="M0 5h62l-5 7H43l-2 3h14l-5 6H39l-2 3h11l-5 6h-7l-5 8-5-8h-7l-5-6h11l-2-3H12l-5-6h14l-2-3H5Z"/><path fill="#fff" d="m31 6 3.2 8.1 8.8.6-6.9 5.5 2.3 8.6-7.4-4.9-7.4 4.9 2.3-8.6-6.9-5.5 8.8-.6Z"/></svg><b>UT-<em>WTC</em></b></div>
   <nav><button class="current" id="home"><i data-icon="calc"></i>研发科技树</button><button id="plans"><i data-icon="folder"></i>我的方案</button></nav>
   <button id="find" aria-label="全系搜索" title="全系搜索 (/)"><i data-icon="search"></i><span>全系搜索</span><kbd>/</kbd></button><button id="help" aria-label="使用说明"><i data-icon="help"></i><span>使用说明</span></button>
   <span id="wiki">便携版</span>
+  <button type="button" id="contact" aria-label="联系我" title="联系我" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4Z"/><path stroke-linecap="round" stroke-width="2.4" d="M8 12h.1m3.9 0h.1m3.9 0h.1"/></svg><span>联系我</span></button>
 </div></header>
 
 <div class="countries"><div class="wrap" id="nations" aria-label="选择国家"></div></div>
@@ -10914,4 +10938,20 @@ const last=read('current',initial);
 if(!Array.isArray(plans))plans=[];else plans=plans.filter(p=>p&&Array.isArray(p.ids));
 restore(last.sample||!Array.isArray(last.ids)?initial:last);
 
+</script><script>
+document.getElementById('contact').onclick=()=>{
+ const number='3625672717';
+ modal('联系我','<div class="qqCard"><h3>Huh喵~</h3><div class="qqFrame"><img alt="Huh喵~ 的 QQ 好友二维码" src="'+ 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2037%2037%22%20width%3D%22370%22%20height%3D%22370%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22q%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%23422460%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23003952%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2237%22%20height%3D%2237%22%20fill%3D%22white%22%2F%3E%3Cpath%20fill%3D%22url(%23q)%22%20d%3D%22M4%204h1v1h-1zM5%204h1v1h-1zM6%204h1v1h-1zM7%204h1v1h-1zM8%204h1v1h-1zM9%204h1v1h-1zM10%204h1v1h-1zM12%204h1v1h-1zM15%204h1v1h-1zM17%204h1v1h-1zM20%204h1v1h-1zM22%204h1v1h-1zM23%204h1v1h-1zM26%204h1v1h-1zM27%204h1v1h-1zM28%204h1v1h-1zM29%204h1v1h-1zM30%204h1v1h-1zM31%204h1v1h-1zM32%204h1v1h-1zM4%205h1v1h-1zM10%205h1v1h-1zM14%205h1v1h-1zM16%205h1v1h-1zM20%205h1v1h-1zM22%205h1v1h-1zM23%205h1v1h-1zM26%205h1v1h-1zM32%205h1v1h-1zM4%206h1v1h-1zM6%206h1v1h-1zM7%206h1v1h-1zM8%206h1v1h-1zM10%206h1v1h-1zM12%206h1v1h-1zM15%206h1v1h-1zM16%206h1v1h-1zM17%206h1v1h-1zM19%206h1v1h-1zM22%206h1v1h-1zM24%206h1v1h-1zM26%206h1v1h-1zM28%206h1v1h-1zM29%206h1v1h-1zM30%206h1v1h-1zM32%206h1v1h-1zM4%207h1v1h-1zM6%207h1v1h-1zM7%207h1v1h-1zM8%207h1v1h-1zM10%207h1v1h-1zM12%207h1v1h-1zM13%207h1v1h-1zM16%207h1v1h-1zM17%207h1v1h-1zM19%207h1v1h-1zM21%207h1v1h-1zM22%207h1v1h-1zM23%207h1v1h-1zM24%207h1v1h-1zM26%207h1v1h-1zM28%207h1v1h-1zM29%207h1v1h-1zM30%207h1v1h-1zM32%207h1v1h-1zM4%208h1v1h-1zM6%208h1v1h-1zM7%208h1v1h-1zM8%208h1v1h-1zM10%208h1v1h-1zM13%208h1v1h-1zM14%208h1v1h-1zM17%208h1v1h-1zM23%208h1v1h-1zM24%208h1v1h-1zM26%208h1v1h-1zM28%208h1v1h-1zM29%208h1v1h-1zM30%208h1v1h-1zM32%208h1v1h-1zM4%209h1v1h-1zM10%209h1v1h-1zM12%209h1v1h-1zM14%209h1v1h-1zM16%209h1v1h-1zM18%209h1v1h-1zM20%209h1v1h-1zM21%209h1v1h-1zM22%209h1v1h-1zM23%209h1v1h-1zM26%209h1v1h-1zM32%209h1v1h-1zM4%2010h1v1h-1zM5%2010h1v1h-1zM6%2010h1v1h-1zM7%2010h1v1h-1zM8%2010h1v1h-1zM9%2010h1v1h-1zM10%2010h1v1h-1zM12%2010h1v1h-1zM14%2010h1v1h-1zM16%2010h1v1h-1zM18%2010h1v1h-1zM20%2010h1v1h-1zM22%2010h1v1h-1zM24%2010h1v1h-1zM26%2010h1v1h-1zM27%2010h1v1h-1zM28%2010h1v1h-1zM29%2010h1v1h-1zM30%2010h1v1h-1zM31%2010h1v1h-1zM32%2010h1v1h-1zM12%2011h1v1h-1zM14%2011h1v1h-1zM18%2011h1v1h-1zM20%2011h1v1h-1zM21%2011h1v1h-1zM22%2011h1v1h-1zM23%2011h1v1h-1zM24%2011h1v1h-1zM5%2012h1v1h-1zM7%2012h1v1h-1zM9%2012h1v1h-1zM10%2012h1v1h-1zM11%2012h1v1h-1zM12%2012h1v1h-1zM14%2012h1v1h-1zM15%2012h1v1h-1zM17%2012h1v1h-1zM19%2012h1v1h-1zM20%2012h1v1h-1zM25%2012h1v1h-1zM26%2012h1v1h-1zM27%2012h1v1h-1zM29%2012h1v1h-1zM30%2012h1v1h-1zM32%2012h1v1h-1zM6%2013h1v1h-1zM7%2013h1v1h-1zM8%2013h1v1h-1zM11%2013h1v1h-1zM12%2013h1v1h-1zM16%2013h1v1h-1zM17%2013h1v1h-1zM19%2013h1v1h-1zM21%2013h1v1h-1zM22%2013h1v1h-1zM27%2013h1v1h-1zM28%2013h1v1h-1zM31%2013h1v1h-1zM32%2013h1v1h-1zM5%2014h1v1h-1zM8%2014h1v1h-1zM10%2014h1v1h-1zM11%2014h1v1h-1zM14%2014h1v1h-1zM15%2014h1v1h-1zM16%2014h1v1h-1zM19%2014h1v1h-1zM21%2014h1v1h-1zM22%2014h1v1h-1zM23%2014h1v1h-1zM25%2014h1v1h-1zM29%2014h1v1h-1zM31%2014h1v1h-1zM32%2014h1v1h-1zM4%2015h1v1h-1zM8%2015h1v1h-1zM9%2015h1v1h-1zM11%2015h1v1h-1zM13%2015h1v1h-1zM19%2015h1v1h-1zM20%2015h1v1h-1zM21%2015h1v1h-1zM26%2015h1v1h-1zM27%2015h1v1h-1zM5%2016h1v1h-1zM6%2016h1v1h-1zM8%2016h1v1h-1zM9%2016h1v1h-1zM10%2016h1v1h-1zM11%2016h1v1h-1zM16%2016h1v1h-1zM18%2016h1v1h-1zM19%2016h1v1h-1zM20%2016h1v1h-1zM21%2016h1v1h-1zM26%2016h1v1h-1zM28%2016h1v1h-1zM29%2016h1v1h-1zM30%2016h1v1h-1zM32%2016h1v1h-1zM6%2017h1v1h-1zM11%2017h1v1h-1zM14%2017h1v1h-1zM15%2017h1v1h-1zM16%2017h1v1h-1zM19%2017h1v1h-1zM21%2017h1v1h-1zM23%2017h1v1h-1zM24%2017h1v1h-1zM27%2017h1v1h-1zM29%2017h1v1h-1zM4%2018h1v1h-1zM7%2018h1v1h-1zM8%2018h1v1h-1zM9%2018h1v1h-1zM10%2018h1v1h-1zM12%2018h1v1h-1zM15%2018h1v1h-1zM16%2018h1v1h-1zM17%2018h1v1h-1zM20%2018h1v1h-1zM23%2018h1v1h-1zM25%2018h1v1h-1zM26%2018h1v1h-1zM30%2018h1v1h-1zM31%2018h1v1h-1zM4%2019h1v1h-1zM6%2019h1v1h-1zM7%2019h1v1h-1zM9%2019h1v1h-1zM12%2019h1v1h-1zM13%2019h1v1h-1zM14%2019h1v1h-1zM15%2019h1v1h-1zM17%2019h1v1h-1zM18%2019h1v1h-1zM20%2019h1v1h-1zM21%2019h1v1h-1zM25%2019h1v1h-1zM29%2019h1v1h-1zM30%2019h1v1h-1zM31%2019h1v1h-1zM32%2019h1v1h-1zM5%2020h1v1h-1zM6%2020h1v1h-1zM7%2020h1v1h-1zM9%2020h1v1h-1zM10%2020h1v1h-1zM11%2020h1v1h-1zM21%2020h1v1h-1zM23%2020h1v1h-1zM27%2020h1v1h-1zM29%2020h1v1h-1zM30%2020h1v1h-1zM31%2020h1v1h-1zM5%2021h1v1h-1zM8%2021h1v1h-1zM14%2021h1v1h-1zM15%2021h1v1h-1zM16%2021h1v1h-1zM18%2021h1v1h-1zM19%2021h1v1h-1zM23%2021h1v1h-1zM24%2021h1v1h-1zM25%2021h1v1h-1zM26%2021h1v1h-1zM27%2021h1v1h-1zM28%2021h1v1h-1zM29%2021h1v1h-1zM30%2021h1v1h-1zM31%2021h1v1h-1zM4%2022h1v1h-1zM9%2022h1v1h-1zM10%2022h1v1h-1zM11%2022h1v1h-1zM12%2022h1v1h-1zM13%2022h1v1h-1zM15%2022h1v1h-1zM16%2022h1v1h-1zM20%2022h1v1h-1zM21%2022h1v1h-1zM23%2022h1v1h-1zM24%2022h1v1h-1zM26%2022h1v1h-1zM31%2022h1v1h-1zM32%2022h1v1h-1zM6%2023h1v1h-1zM7%2023h1v1h-1zM17%2023h1v1h-1zM18%2023h1v1h-1zM19%2023h1v1h-1zM20%2023h1v1h-1zM21%2023h1v1h-1zM22%2023h1v1h-1zM23%2023h1v1h-1zM24%2023h1v1h-1zM27%2023h1v1h-1zM29%2023h1v1h-1zM30%2023h1v1h-1zM31%2023h1v1h-1zM4%2024h1v1h-1zM7%2024h1v1h-1zM9%2024h1v1h-1zM10%2024h1v1h-1zM11%2024h1v1h-1zM12%2024h1v1h-1zM14%2024h1v1h-1zM18%2024h1v1h-1zM20%2024h1v1h-1zM21%2024h1v1h-1zM22%2024h1v1h-1zM24%2024h1v1h-1zM25%2024h1v1h-1zM26%2024h1v1h-1zM27%2024h1v1h-1zM28%2024h1v1h-1zM29%2024h1v1h-1zM30%2024h1v1h-1zM12%2025h1v1h-1zM13%2025h1v1h-1zM14%2025h1v1h-1zM15%2025h1v1h-1zM16%2025h1v1h-1zM18%2025h1v1h-1zM20%2025h1v1h-1zM21%2025h1v1h-1zM22%2025h1v1h-1zM24%2025h1v1h-1zM28%2025h1v1h-1zM32%2025h1v1h-1zM4%2026h1v1h-1zM5%2026h1v1h-1zM6%2026h1v1h-1zM7%2026h1v1h-1zM8%2026h1v1h-1zM9%2026h1v1h-1zM10%2026h1v1h-1zM12%2026h1v1h-1zM13%2026h1v1h-1zM14%2026h1v1h-1zM16%2026h1v1h-1zM17%2026h1v1h-1zM18%2026h1v1h-1zM19%2026h1v1h-1zM21%2026h1v1h-1zM24%2026h1v1h-1zM26%2026h1v1h-1zM28%2026h1v1h-1zM4%2027h1v1h-1zM10%2027h1v1h-1zM12%2027h1v1h-1zM13%2027h1v1h-1zM16%2027h1v1h-1zM17%2027h1v1h-1zM18%2027h1v1h-1zM24%2027h1v1h-1zM28%2027h1v1h-1zM30%2027h1v1h-1zM31%2027h1v1h-1zM32%2027h1v1h-1zM4%2028h1v1h-1zM6%2028h1v1h-1zM7%2028h1v1h-1zM8%2028h1v1h-1zM10%2028h1v1h-1zM13%2028h1v1h-1zM16%2028h1v1h-1zM18%2028h1v1h-1zM21%2028h1v1h-1zM22%2028h1v1h-1zM23%2028h1v1h-1zM24%2028h1v1h-1zM25%2028h1v1h-1zM26%2028h1v1h-1zM27%2028h1v1h-1zM28%2028h1v1h-1zM30%2028h1v1h-1zM31%2028h1v1h-1zM32%2028h1v1h-1zM4%2029h1v1h-1zM6%2029h1v1h-1zM7%2029h1v1h-1zM8%2029h1v1h-1zM10%2029h1v1h-1zM12%2029h1v1h-1zM13%2029h1v1h-1zM14%2029h1v1h-1zM15%2029h1v1h-1zM19%2029h1v1h-1zM20%2029h1v1h-1zM21%2029h1v1h-1zM24%2029h1v1h-1zM25%2029h1v1h-1zM27%2029h1v1h-1zM29%2029h1v1h-1zM32%2029h1v1h-1zM4%2030h1v1h-1zM6%2030h1v1h-1zM7%2030h1v1h-1zM8%2030h1v1h-1zM10%2030h1v1h-1zM14%2030h1v1h-1zM15%2030h1v1h-1zM17%2030h1v1h-1zM20%2030h1v1h-1zM28%2030h1v1h-1zM29%2030h1v1h-1zM30%2030h1v1h-1zM32%2030h1v1h-1zM4%2031h1v1h-1zM10%2031h1v1h-1zM12%2031h1v1h-1zM13%2031h1v1h-1zM14%2031h1v1h-1zM15%2031h1v1h-1zM16%2031h1v1h-1zM17%2031h1v1h-1zM20%2031h1v1h-1zM21%2031h1v1h-1zM22%2031h1v1h-1zM28%2031h1v1h-1zM29%2031h1v1h-1zM32%2031h1v1h-1zM4%2032h1v1h-1zM5%2032h1v1h-1zM6%2032h1v1h-1zM7%2032h1v1h-1zM8%2032h1v1h-1zM9%2032h1v1h-1zM10%2032h1v1h-1zM14%2032h1v1h-1zM15%2032h1v1h-1zM16%2032h1v1h-1zM20%2032h1v1h-1zM22%2032h1v1h-1zM23%2032h1v1h-1zM26%2032h1v1h-1zM27%2032h1v1h-1zM28%2032h1v1h-1zM30%2032h1v1h-1zM31%2032h1v1h-1z%22%2F%3E%3C%2Fsvg%3E' +'"></div><p>使用 QQ 扫一扫，添加我为好友</p><div class="qqCopy"><input readonly aria-label="QQ 号" value="'+number+'"><button type="button">复制 QQ 号</button></div></div>');
+ const box=document.querySelector('.qqCard'),field=box.querySelector('input'),btn=box.querySelector('button'),photo=box.querySelector('img');
+ const fallback=()=>{photo.parentElement.style.display='none';box.querySelector('p').textContent='Huh喵~ · 在 QQ 中搜索下方号码添加好友'};
+ photo.onerror=fallback;
+ if(photo.complete&&!photo.naturalWidth)fallback();
+ btn.onclick=async()=>{
+   try{await navigator.clipboard.writeText(number)}catch{
+    field.focus();field.select();
+    if(!document.execCommand('copy')){btn.textContent='请手动复制';return}
+   }
+   btn.textContent='已复制';
+ };
+};
 </script></body></html>
