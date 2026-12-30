@@ -20,9 +20,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .boardhead{background:#263747;height:42px}.boardhead b{font-size:1rem}
 .regular .boardhead b+b,.regular .grid:before{display:none}
 .level{border-color:#384957}.level h3{color:#d5e2ee}.level button{font-size:.86rem}
-.cell{--top:#273d51;--bottom:#344f62;--border:#425f73}
+.cell,.portrait{--top:#273d51;--bottom:#344f62;--border:#425f73}
 .cell .vehicle{border-radius:5px;box-shadow:0 3px 6px #09111933}
-.cell.premium{--top:#3a301d;--bottom:#544428;--border:#715b35}
+.cell.premium,.portrait.premium{--top:#3a301d;--bottom:#544428;--border:#715b35}
 .cell .vname{font-size:clamp(.875rem,1.08vw,1rem);font-weight:600}
 .art img{filter:brightness(1.13) drop-shadow(0 4px 4px #0d172288)}
 .cell .inspect{opacity:.76;border-radius:50%;background:transparent;left:1px;top:1px}
@@ -222,7 +222,7 @@ button.gate:hover,button.gate:focus-visible{background:#223648;outline-offset:-3
 @container (width < 410px){.grid .level .gateHint{display:none}}
 
 /* Keep acquisition type visible within the shared Premium pane. */
-.cell.special{--top:#37332a;--bottom:#4a4434;--border:#766345}
+.cell.special,.portrait.special{--top:#37332a;--bottom:#4a4434;--border:#766345}
 .eventTag{display:inline-block;vertical-align:1px;margin-right:6px;border-radius:3px;padding:2px 4px;background:#24211cde;color:#f4d28b;font-size:.71rem;font-weight:600;line-height:1.15}
 .extrasHeader{display:flex;align-items:center;gap:10px;margin:0;padding:10px 14px;font-size:.88rem;background:#363126;color:#f0d393;border-block:1px solid #5b5037}
 .extrasHeader span{font-size:.78rem;color:#d9bb80}
@@ -258,16 +258,17 @@ button.meter:hover{filter:brightness(1.35)}
 
 /* Acquisition colour is independent of research and ownership. */
 .cell.reward{--top:#35264f;--bottom:#60428a;--border:#9070bd}
-.cell.reward .vehicle{background:linear-gradient(125deg,#302343,#50346f 58%,#674995);border-color:#956ec3}
+.cell.reward .vehicle,#content .portrait.reward{background:linear-gradient(125deg,#302343,#50346f 58%,#674995);border-color:#956ec3}
 .cell.reward .eventTag{background:#251738e6;color:#efdfff;border:1px solid #a27acf80}
-.resultrow.reward,.memberLine.reward,#ownList label.reward,#content .portrait.reward{
+.resultrow.reward,.memberLine.reward,#ownList label.reward{
  background:linear-gradient(110deg,#33244c,#452e60 60%,#35264c);
  box-shadow:inset 3px 0 #b689f4
 }
 .resultrow.reward:hover,.memberLine.reward:hover,#ownList label.reward:hover{background:#533877}
 .resultrow.reward .resultfee,.resultrow.reward small,#ownList label.reward small{color:#e2ceff}
 #ownList label.reward:has(:checked){box-shadow:inset 3px 0 #70deb2;background:#253e40}
-#content .portrait.reward{border-radius:7px}
+.portrait.squad{--top:#253a2a;--bottom:#384e38;--border:#455f48}
+#content .portrait{background:linear-gradient(150deg,var(--top),var(--bottom));border:1px solid var(--border);border-radius:7px;overflow:hidden}
 
 button.ownSwitch,button.ownFolder{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:5px;background:#243544;color:#cfdeea;border:1px solid #465c70;font-size:.82rem;min-height:34px;padding:5px 10px;white-space:nowrap;flex-shrink:0}
 .cell>.ownSwitch,.cell>.ownFolder{width:100%;position:absolute;top:77px;left:0;height:27px;min-height:27px;padding:0;font-size:.76rem}

@@ -138,6 +138,7 @@ const treeCells=CELLS.map(([n,t,r,right,col,row,label,ids],index)=>({
 const normal=v=>v.status==='research'&&Number.isFinite(v.rp);
 const sourceTag=v=>REWARD_IDS.has(v.id)?'活动':MARKET_IDS.has(v.id)?'交易所':'';
 const sourceClass=v=>sourceTag(v)?' reward':'';
+const portrait=v=>'<div class="portrait '+v.status+sourceClass(v)+'">'+thumb(v)+'</div>';
 const kind=v=>({premium:'高级载具',special:'特殊载具',squad:'联队载具',research:'可研发载具'})[v.status];
 const rating=v=>$('mode').value==='ab'?v.ab:v.br;
 const titleFor=c=>c.label||c.members[0].name;
@@ -404,7 +405,7 @@ cacheBtn.onclick=async()=>{
 };
 function extraDetails(v){
  const cost=v.ge?'<p>官方 Wiki 标注价格为 <b>'+fmt(v.ge)+' 金鹰</b>。</p>':'';
- modal(v.name,'<div class="meta">'+flag(codes[v.n])+nations[v.n]+' · '+types[v.t]+' · 等级 '+ranks[v.r]+' · BR '+rating(v)+'</div><div class="portrait'+sourceClass(v)+'">'+thumb(v)+'</div><h3>'+(sourceTag(v)?sourceTag(v)+' · ':'')+kind(v)+'</h3>'+ownershipButton(v)+'<small class="ownHelp">计入本级已购数量，不消耗普通 RP</small>'+cost+
+ modal(v.name,'<div class="meta">'+flag(codes[v.n])+nations[v.n]+' · '+types[v.t]+' · 等级 '+ranks[v.r]+' · BR '+rating(v)+'</div>'+portrait(v)+'<h3>'+(sourceTag(v)?sourceTag(v)+' · ':'')+kind(v)+'</h3>'+ownershipButton(v)+'<small class="ownHelp">计入本级已购数量，不消耗普通 RP</small>'+cost+
  '<p>'+(v.status==='squad'?'联队载具使用独立的联队研发点。':'该载具未列出普通研发费用。')+'不计入普通 RP 合计，获取条件请查看官方页面。</p><a class="source" href="https://wiki.warthunder.com/unit/'+v.id+'" target="_blank" rel="noopener">查看官方 Wiki</a>');
 }
 function mutate(list,onlyAdd=false){
@@ -531,7 +532,7 @@ function details(v){
  };
  label();
  $('content').querySelector('p').textContent=already?'右上角可单独移除此车。勾选或取消勾选后，可一次更新多辆车。':'按顺序勾选要研发的载具。只计算所选前置，不含等级解锁要求。';
- $('content').querySelector('.meta').insertAdjacentHTML('afterend','<div class="portrait">'+thumb(v)+'</div>'+facts(v)+meters([v]));paintMeters();
+ $('content').querySelector('.meta').insertAdjacentHTML('afterend',portrait(v)+facts(v)+meters([v]));paintMeters();
 }
 function planSummary(p){
  const state=decode(p);
