@@ -31,6 +31,7 @@ jobs:
             themes.add(getComputedStyle(dlg).backgroundImage);
           }
           $('dialog').close();
+          if(listView)$('view').click();
           for(const mode of ['rp','sl','br']){
             $('metric').value=mode;
             $('metric').dispatchEvent(new Event('change'));
@@ -55,7 +56,7 @@ jobs:
           </script>"""
           Path('check.html').write_text(Path('UT-WTC.html').read_text().replace('</body>',script+'</body>'))
           PY
-          google-chrome --headless --disable-gpu --disable-dev-shm-usage --host-resolver-rules="MAP * ~NOTFOUND" --dump-dom "file://$PWD/check.html" > checked.html
+          google-chrome --headless --disable-gpu --disable-dev-shm-usage --host-resolver-rules="MAP * ~NOTFOUND" --window-size=1440,900 --dump-dom "file://$PWD/check.html" > checked.html
           grep -q 'data-passed="yes"' checked.html || { grep -o '<body[^>]*>' checked.html; exit 1; }
           python3 -m venv checkenv
           checkenv/bin/pip install --quiet pillow zxing-cpp
