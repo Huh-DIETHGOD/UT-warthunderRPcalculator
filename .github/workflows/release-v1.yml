@@ -1,4 +1,4 @@
-name: Publish UT-WTC v1.1.0
+name: Publish UT-WTC v1.2.0
 on:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ jobs:
         run: |
           set -euo pipefail
           gh api -H "Accept: application/vnd.github.raw+json" "repos/$GH_REPO/contents/UT-WTC.html?ref=$GITHUB_SHA" > UT-WTC.html
-          test "$(git hash-object UT-WTC.html)" = "3bae1c5a8c333e3f109651637c388ce1dc7a56ad"
+          test "$(git hash-object UT-WTC.html)" = "6a7778a20dd29249470201169b04110ac6b62510"
           python3 - <<'PY'
           from pathlib import Path
           script = """<script>
@@ -45,9 +45,21 @@ jobs:
           if(opt.steps[0].extra!==1||opt.rp>basePlan.rp-1500||opt.steps[0].bought!==1)throw Error('owned');
           $('goal').click();
           document.querySelector('[data-goal="'+dest.id+'"]').click();
+          $('solveGoals').click();
           if(!document.querySelector('.goalSum').textContent.includes(fmt(opt.rp)))throw Error('cost');
+          $('reselect').click();
+          const second=byID.get('germ_pzkpfw_iv_ausf_f2');
+          document.querySelector('[data-goal="'+second.id+'"]').click();
+          $('goalLine').value='0/0';$('goalLine').dispatchEvent(new Event('change'));
+          const third=units.find(v=>normal(v)&&v.n===0&&v.t===0&&v.r===2);
+          document.querySelector('[data-goal="'+third.id+'"]').click();
+          if(document.querySelectorAll('[data-drop]').length!==3)throw Error('basket');
+          $('solveGoals').click();
+          const combined=jointPlan([dest,second,third]);
+          if(combined.groups.length!==2||!document.querySelector('.goalSum').textContent.includes(fmt(combined.rp)))throw Error('combined');
           $('applyGoal').click();
-          if(!selected.has(dest.id)||selected.size!==opt.path.length)throw Error('apply');
+          if(!selected.has(second.id)||!selected.has(third.id)||decode(snapshot()).goals.length!==3)throw Error('saved goals');
+          if(!selected.has(dest.id)||selected.size!==combined.path.length)throw Error('apply');
           $('undo').click();
           if(selected.has(dest.id))throw Error('undo');
           details(dest);$('autoGoal').click();
@@ -69,6 +81,6 @@ jobs:
             google-chrome --headless --disable-gpu --hide-scrollbars --window-size="$size" --virtual-time-budget=2000 --host-resolver-rules="MAP * ~NOTFOUND" --screenshot=shot.png "file://$PWD/contact.html"
             checkenv/bin/python -c 'from PIL import Image; import zxingcpp; result=zxingcpp.read_barcode(Image.open("shot.png")); assert result and result.bytes == bytes([104,116,116,112,115,58,47,47,113,109,46,113,113,46,99,111,109,47,113,47,105,66,105,105,114,78,119,102,98,97]), "QQ scan failed"'
           done
-          gh release create v1.1.0 UT-WTC.html --target "$GITHUB_SHA" --title "UT-WTC v1.1.0 · 在线版" --notes "底部可切换权重、研发点和购买银狮。选择目标载具可按已购记录和研发进度计算最少 RP 路线。下载下方 Assets 中的 **UT-WTC.html**，双击即可在浏览器中使用。载具缩略图按需联网加载，无需安装或启动服务器。更新前建议导出研发方案。"
-          gh release download v1.1.0 -p UT-WTC.html -D verify
+          gh release create v1.2.0 UT-WTC.html --target "$GITHUB_SHA" --title "UT-WTC v1.2.0 · 在线版" --notes "选择目标支持跨系、多选和联合规划。共享前置和补级载具只计算一次，已购及单车进度自动抵扣。下载下方 Assets 中的 **UT-WTC.html**，双击即可在浏览器中使用。载具缩略图按需联网加载，无需安装或启动服务器。更新前建议导出研发方案。"
+          gh release download v1.2.0 -p UT-WTC.html -D verify
           cmp UT-WTC.html verify/UT-WTC.html
