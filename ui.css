@@ -280,3 +280,18 @@ button.ownSwitch:hover,button.ownFolder:hover{filter:brightness(1.23)}
 #content h3+.ownSwitch{margin:12px 10px 8px 0}
 .ownHelp{color:#adc0d0;display:inline-block}
 @media(max-width:700px){.resultrow>button.ownSwitch:last-child,.memberLine .ownSwitch{padding:6px 5px;gap:4px;font-size:.78rem;min-height:38px}}
+
+#dialog:has(.portrait){--light:#344f62;--deep:#192e40;--accent:#acdfff;background:linear-gradient(145deg,var(--light),var(--deep) 85%);border-color:var(--accent);--edge:#ffffff30}
+#dialog:has(.portrait.premium){--light:#6b5429;--deep:#332710;--accent:#ffdf93}
+#dialog:has(.portrait.special){--light:#564c36;--deep:#302a1d;--accent:#f0dcb2}
+#dialog:has(.portrait.squad){--light:#375f43;--deep:#162f23;--accent:#adf5bf}
+#dialog:has(.portrait.reward){--light:#593d78;--deep:#281a3e;--accent:#e6c5ff}
+#dialog:has(.portrait) #content .portrait{background:transparent;border:none;box-shadow:none;margin:10px 0 16px}
+#dialog:has(.portrait) :is(.meta,.ownHelp,p,.obtain small){color:#ffffffde}
+#dialog:has(.portrait) :is(.facts span,.ownToggle){background:#0003;border-color:#ffffff35;color:#fff}
+#dialog .obtain{margin-top:18px;border-top:1px solid var(--edge);line-height:1.55}
+#dialog .obtain h3{margin:15px 0 6px}
+#dialog .obtain div{padding:9px 0;border-bottom:1px solid #ffffff1f}
+#dialog .obtain small{display:block;font-size:.87em}
+#dialog .obtain a{display:inline-block;color:var(--accent);font-size:.88em;text-decoration:underline;text-underline-offset:3px;margin-top:5px}
+#dialog .obtain>a{margin-top:13px}
