@@ -243,7 +243,7 @@ footer.wrap{margin:14px auto}
    <div class="tools">
     <label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="筛选当前科技树" aria-label="搜索当前系载具"></label>
     <label class="rank" hidden><select id="rank" aria-label="筛选等级"></select><i data-icon="down"></i></label>
-    <label class="rank mode"><select id="mode" aria-label="卡片显示内容"><option value="rp">研发 RP</option><option value="rb" selected>历史 RB</option><option value="ab">街机 AB</option></select><i data-icon="down"></i></label>
+    <label class="rank mode"><select id="mode" aria-label="卡片显示内容"><option value="rp">研发 RP</option><option value="sl">购买 SL</option><option value="rb" selected>历史 RB</option><option value="ab">街机 AB</option></select><i data-icon="down"></i></label>
     <button id="view" aria-label="切换视图"></button><button id="all"><i data-icon="checkAll"></i><span>全选结果</span></button>
    </div></div>
    <section id="rail"><div id="levels"></div><button id="topSearch" hidden aria-label="全系搜索" title="全系搜索"><i data-icon="search"></i></button><button id="topReturn" hidden aria-label="返回顶部">↑ 顶部</button><button id="only" aria-pressed="false">仅看已选</button><button id="prem" title="显示或隐藏高级、特殊活动和联队载具" aria-pressed="true">高级载具</button></section><div id="pan" hidden><button id="panLeft">可研发载具</button><span>横向滑动查看</span><button id="panRight">Premium</button></div>
@@ -268,7 +268,7 @@ footer.wrap{margin:14px auto}
 </main>
 <footer class="wrap">数据来自 <a href="https://wiki.warthunder.com/collections/update" target="_blank" rel="noopener">War Thunder Wiki</a> · 点击左侧进度条登记已购载具，清单不自动补齐等级差额。<span>UT-WTC · 非官方工具</span></footer>
 <div class="dock"><div class="wrap">
- <div class="picked"><i data-icon="list"></i>已选 <b id="picked">0</b> 项</div>
+ <select id="metric" aria-label="底部卡片显示选择" title="分组显示首辆的费用，点击查看各车"><option value="br">权重</option><option value="rp">研发点</option><option value="sl">购买银狮</option></select><button id="goal">选择目标</button><div class="picked"><i data-icon="list"></i>已选 <b id="picked">0</b> 项</div>
  <button id="undo" disabled title="撤销上一步 (Ctrl+Z)">撤销</button><button id="wipe">清空</button>
  <div class="dockval">剩余研发点 <strong id="dockRP"></strong></div>
  <div class="dockval time">预计战斗 <b id="dockGames"></b></div>

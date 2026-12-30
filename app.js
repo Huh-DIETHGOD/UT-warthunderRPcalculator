@@ -213,11 +213,11 @@ function drawCell(c){
  const source=c.members.map(sourceTag).find(Boolean);
  const description=group?c.members.map(x=>x.name+' · '+(normal(x)?fmt(x.rp)+' RP':kind(x))).join(' / '):titleFor(c)+' · '+(source?source+' · ':'')+fee;
  const art=c.members.slice(0,2).map(thumb).join('');
- const showCost=$('mode').value==='rp'&&normal(v);
- const label=showCost?((v.rp?fmt(v.rp)+' RP':'免费')+(group?' '+icon('down'):'')):group?'<span class="fold">'+icon('down')+c.members.length+'</span>':'<strong>'+rating(v)+'</strong>';
+ const metric=$('mode').value,showCost=metric==='rp'||metric==='sl';
+ const label='<strong>'+badgeValue(v,metric)+'</strong>'+(group?'<span class="fold">'+icon('down')+c.members.length+'</span>':'');
  return '<article class="cell '+v.status+(source?' reward':'')+(group?' folder':'')+(c.dim?' dim':'')+'" data-index="'+c.index+'" style="--cx:'+c.x+';top:'+c.y+'px">'+
- '<button class="vehicle" '+click+' title="'+escapeHTML(description)+'" aria-label="'+title+' · '+(source?source+' · ':'')+(group?info:fee)+'">'+
- '<span class="art">'+art+'</span><b class="vname">'+title+'</b><span class="badge'+(showCost?' cost':'')+'">'+(source||v.status==='special'?'<span class="eventTag">'+(source||'特殊')+'</span>':'')+label+'</span><span class="marked">'+icon('check')+'</span></button>'+
+ '<button class="vehicle" '+click+' title="'+escapeHTML(description+(showCost?' · '+c.members.map(x=>x.name+' '+badgeValue(x,metric)).join(' / '):''))+'" aria-label="'+title+' · '+(source?source+' · ':'')+(group?info:fee)+'">'+
+ '<span class="art">'+art+'</span><b class="vname">'+title+'</b><span class="badge'+(showCost?' cost '+metric:'')+'">'+(source||v.status==='special'?'<span class="eventTag">'+(source||'特殊')+'</span>':'')+label+'</span><span class="marked">'+icon('check')+'</span></button>'+
  (selectable?'<button class="inspect" data-unit="'+v.id+'" title="查看前置和资料" aria-label="查看 '+title+' 的资料及前置载具">'+icon('info')+'</button>':'')+(normal(v)?meters(c.members):group?'<button class="ownFolder" data-open="'+c.index+'">逐辆勾选</button>':ownershipButton(v))+'</article>';
 }
 function drawLines(visible,w,h){
@@ -323,7 +323,7 @@ function removeAction(v){
 function openCell(c){
  if(c.members.length===1)return details(c.members[0]);
  modal(titleFor(c),(c.right?'<p>逐辆勾选已拥有的载具，每辆计入本级一次。</p>':'<p>点击载具查看资料与前置。移除只影响当前载具。</p>')+c.members.map(v=>
- '<div class="memberLine'+sourceClass(v)+'"><button class="member" data-unit="'+v.id+'">'+thumb(v)+'<span>'+escapeHTML(v.name)+'<small>BR '+rating(v)+'</small></span>'+(normal(v)?rp(v.rp):kind(v))+'</button>'+(normal(v)?removeAction(v):ownershipButton(v))+'</div>'+(normal(v)?meters([v]):'')).join(''));
+ '<div class="memberLine'+sourceClass(v)+'"><button class="member" data-unit="'+v.id+'">'+thumb(v)+'<span>'+escapeHTML(v.name)+'<small>BR '+rating(v)+' · '+badgeValue(v,'sl')+'</small></span>'+(normal(v)?rp(v.rp):kind(v))+'</button>'+(normal(v)?removeAction(v):ownershipButton(v))+'</div>'+(normal(v)?meters([v]):'')).join(''));
  paintMeters();
  $('content').dataset.folder=c.index;
 }
@@ -505,9 +505,11 @@ function details(v){
  if(!normal(v)){extraDetails(v);$('content').querySelector('.meta').insertAdjacentHTML('afterend',facts(v));return}
  const path=[],seen=new Set();
  for(let x=v;x&&!seen.has(x.id);x=byID.get(x.prev)){seen.add(x.id);path.unshift(x)}
- modal(v.name,'<div class="meta">'+flag(codes[v.n])+nations[v.n]+' · '+types[v.t]+' · 等级 '+ranks[v.r]+' · BR '+rating(v)+'</div><h3>研发顺序</h3><p>勾选还需要研发的载具。已在清单中的载具不会重复计费。仅列出能匹配到的直接前置链，等级解锁条件需另行确认。</p><div id="route">'+path.map(x=>'<label><input type="checkbox" value="'+x.id+'" checked '+(selected.has(x.id)?'disabled':'')+'><span>'+escapeHTML(x.name)+(selected.has(x.id)?'（已选）':'')+'</span>'+rp(x.rp)+'</label>').join('')+'</div><button class="primary" id="addPath"></button><a class="source" href="https://wiki.warthunder.com/unit/'+v.id+'" target="_blank" rel="noopener">在官方 Wiki 查看 '+escapeHTML(v.name)+'</a>');
+ modal(v.name,'<div class="meta">'+flag(codes[v.n])+nations[v.n]+' · '+types[v.t]+' · 等级 '+ranks[v.r]+' · BR '+rating(v)+'</div><h3>研发顺序</h3><p>勾选还需要研发的载具。已在清单中的载具不会重复计费。下方为直接前置，自动规划会同时补足各级购买数量。</p><div id="route">'+path.map(x=>'<label><input type="checkbox" value="'+x.id+'" checked '+(selected.has(x.id)?'disabled':'')+'><span>'+escapeHTML(x.name)+(selected.has(x.id)?'（已选）':'')+'</span>'+rp(x.rp)+'</label>').join('')+'</div><button class="primary" id="addPath"></button><a class="source" href="https://wiki.warthunder.com/unit/'+v.id+'" target="_blank" rel="noopener">在官方 Wiki 查看 '+escapeHTML(v.name)+'</a>');
  const already=selected.has(v.id);
  addPresets(v,path);
+ $('route').insertAdjacentHTML('beforebegin','<button id="autoGoal">设为目标 · 计算最少 RP 路线</button>');
+ $('autoGoal').onclick=()=>previewGoal(v);
  if(already)$('close').insertAdjacentHTML('beforebegin',removeAction(v));
  const boxes=Array.from($('route').querySelectorAll('input'));
  for(const box of boxes){
@@ -583,7 +585,7 @@ $('jump').onclick=()=>$('calc').showModal();
 $('dismiss').onclick=()=>$('calc').close();
 $('calc').addEventListener('click',e=>{if(e.target===$('calc'))$('calc').close()});
 $('wipe').onclick=()=>$('clear').click();
-$('mode').onchange=()=>{write('mode',$('mode').value);render()};
+$('mode').onchange=()=>{const m=$('mode').value;write('mode',m);if(['rb','ab'].includes(m))write('battleMode',m);$('metric').value=['rp','sl'].includes(m)?m:'br';render()};
 $('all').onclick=()=>mutate(shown);
 $('clear').onclick=()=>{if(!selected.size)return;checkpoint();selected.clear();commitSelection();toast('已清空，可点击撤销恢复')};
 $('query').oninput=render;$('rank').onchange=render;
@@ -633,7 +635,7 @@ document.addEventListener('click',e=>{
 document.querySelectorAll('[data-icon]').forEach(e=>e.outerHTML=icon(e.dataset.icon));
 let only=false,premium=read('premium',true),listView=read('listView',window.innerWidth<850);
 const savedMode=read('mode','rb');
-if(['rp','rb','ab'].includes(savedMode))$('mode').value=savedMode;
+if(['rp','sl','rb','ab'].includes(savedMode))$('mode').value=savedMode;
 const cellById=new Map(treeCells.flatMap(c=>c.ids.map(id=>[id,c])));
 for(const v of units){
  const role=SUPPLEMENT[v.id]?.[0]||'';
@@ -746,7 +748,7 @@ function resultRow(v,finder=false){
  const title=escapeHTML(v.name)+(owned.has(v.id)&&(normal(v)||finder)?' <small class="ownTag">已购</small>':''),flagIcon=flag(codes[v.n]);
  const desc=nations[v.n]+' · '+types[v.t]+' · '+ranks[v.r]+' 级 · '+($('mode').value==='ab'?'AB ':'RB ')+rating(v);
  return '<div class="resultrow'+sourceClass(v)+'" data-row="'+v.id+'"><button class="resultname" data-unit="'+v.id+'">'+thumb(v)+'<span><b>'+title+'</b><small>'+flagIcon+desc+'</small></span></button>'+
- '<span class="resultfee">'+(normal(v)?rp(v.rp):sourceTag(v)||kind(v))+'</span>'+
+ '<span class="resultfee">'+($('mode').value==='sl'?badgeValue(v,'sl'):normal(v)?rp(v.rp):sourceTag(v)||kind(v))+'</span>'+
  (!finder&&normal(v)?meters([v]):'')+
  (finder?'<button class="locate" data-locate="'+v.id+'">定位</button>':normal(v)?'<button class="quick" data-quick="'+v.id+'"></button>':ownershipButton(v))+'</div>';
 }
@@ -883,6 +885,108 @@ function planTools(){
   }catch{$('importStatus').textContent='导入失败，请检查备份格式或浏览器存储空间。'}finally{e.target.value=''}
  };
 }
+
+function priceSL(v){return SUPPLEMENT[v.id]?.[2]??(normal(v)&&v.rp===0?0:null)}
+function badgeValue(v,mode){
+ if(mode==='sl'){const sl=priceSL(v);return sl==null?'—':fmt(sl)+' SL'}
+ if(mode==='rp'){const cost=normal(v)?v.rp:SUPPLEMENT[v.id]?.[3];return cost==null?'—':fmt(cost)+(normal(v)?' RP':' 联队 RP')}
+ return rating(v);
+}
+// Process a topological order within each rank. Only parents with unprocessed
+// children and the capped purchase count can affect any future decision.
+function cheapestRoute(target,have=owned,paid=progress){
+ if(!normal(target))throw Error('请选择普通研发载具');
+ const chain=new Set(),steps=[];
+ for(let x=target;x&&!have.has(x.id);x=byID.get(x.prev)){
+  if(chain.has(x.id))throw Error('前置关系存在循环');
+  chain.add(x.id);
+ }
+ if(!chain.size)return {rp:0,sl:0,path:[],steps,chain};
+ const all=units.filter(x=>x.n===target.n&&x.t===target.t&&x.r<=target.r);
+ const seq=[],index=new Map(),last=new Map();
+ function visit(v){
+  if(!v||have.has(v.id)||index.has(v.id))return;
+  if(v.prev)visit(byID.get(v.prev));
+  index.set(v.id,seq.length);seq.push(v);
+ }
+ for(const r of [...new Set(all.map(x=>x.r))].sort((a,b)=>a-b)){
+  const info=rankStatus(target.n,target.t,r,have,new Set());
+  const need=r===target.r?0:info.need;
+  if(!Number.isInteger(need))throw Error('缺少 '+ranks[r]+' 级解锁门槛');
+  const start=seq.length;
+  for(const v of info.members)if(normal(v)&&(r<target.r||chain.has(v.id)))visit(v);
+  steps.push({r,start,end:seq.length,need,bought:info.bought,extra:info.members.filter(x=>!normal(x)&&have.has(x.id)).length});
+ }
+ seq.forEach((v,i)=>{if(v.prev)last.set(v.prev,i)});
+ let states=[{rp:0,sl:0,bits:0n,count:0,node:null}];
+ const bit=id=>index.has(id)?1n<<BigInt(index.get(id)):0n;
+ for(const step of steps){
+  const quota=Math.max(0,step.need-step.bought);
+  for(let i=step.start;i<step.end;i++){
+   const v=seq[i],next=new Map(),p=bit(v.prev),flag=last.has(v.id)?bit(v.id):0n;
+   const keep=last.get(v.prev)===i?~p:-1n,fee=Math.max(0,v.rp-(paid.get(v.id)||0));
+   function save(s,take){
+    const count=Math.min(quota,s.count+Number(take));
+    if(count+step.end-i-1<quota)return;
+    const bits=(s.bits&keep)|(take?flag:0n),key=(bits<<8n)+BigInt(count);
+    const rp=s.rp+(take?fee:0),sl=s.sl+(take?priceSL(v):0),old=next.get(key);
+    if(old&&(old.rp<rp||old.rp===rp&&old.sl<=sl))return;
+    next.set(key,{bits,count,rp,sl,node:take?{v,prev:s.node}:s.node});
+   }
+   for(const s of states){
+    if(!chain.has(v.id))save(s,false);
+    if(!p||(s.bits&p))save(s,true);
+   }
+   states=[...next.values()];
+  }
+  states=states.filter(s=>s.count===quota);
+  if(!states.length)throw Error(ranks[step.r]+' 级无法凑齐 '+step.need+' 辆，请核对已购记录及高级载具。');
+  for(const s of states)s.count=0;
+ }
+ const best=states.sort((a,b)=>a.rp-b.rp||a.sl-b.sl)[0],path=[];
+ for(let x=best.node;x;x=x.prev)path.push(x.v);
+ return {rp:best.rp,sl:best.sl,path:path.reverse(),steps,chain};
+}
+function chooseGoal(){
+ const roster=units.filter(v=>v.n===nation&&v.t===type&&normal(v)).sort((a,b)=>b.r-a.r||a.rp-b.rp);
+ modal('选择目标载具','<div class="goalBox"><small>'+nations[nation]+' · '+types[type]+' · 按剩余 RP 最少规划</small><p>先点科技树左侧等级进度条登记已购载具。已拥有的高级、活动和联队载具都会计入本级数量。</p><input id="goalQuery" type="search" placeholder="搜索本线载具名称" aria-label="搜索目标载具"><div id="goalItems"></div></div>');
+ function refresh(){
+  const q=normalize($('goalQuery').value);
+  $('goalItems').innerHTML=roster.filter(v=>v.search.includes(q)||v.zh?.includes(q)).map(v=>'<button data-goal="'+v.id+'">'+thumb(v)+'<span>'+escapeHTML(v.name)+'</span><small>'+ranks[v.r]+' 级 · '+(owned.has(v.id)?'已购':fmt(v.rp-credited(v.id))+' RP')+'</small></button>').join('')||'<p>本线没有匹配的载具</p>';
+ }
+ $('goalQuery').oninput=refresh;refresh();
+ $('goalItems').onclick=e=>{const id=e.target.closest('[data-goal]')?.dataset.goal;if(id)previewGoal(byID.get(id))};
+ $('goalQuery').focus();
+}
+function previewGoal(v){
+ let result;
+ try{result=cheapestRoute(v)}catch(e){modal('无法规划',escapeHTML(e.message));return}
+ const {rp:cost,sl,path,steps,chain}=result;
+ const rows=steps.map(step=>{
+  const list=path.filter(x=>x.r===step.r);
+  return '<section><h4>'+ranks[step.r]+' 级 · '+(step.need?'已购 '+step.bought+'（含特殊及高级 '+step.extra+'）＋ 新增 '+list.length+' / 需 '+step.need:'目标等级')+'</h4>'+list.map(x=>'<div class="goalRow"><span>'+escapeHTML(x.name)+'<small>'+(x===v?'目标':chain.has(x.id)?'前置':'补足等级')+'</small></span><b>'+fmt(x.rp-credited(x.id))+' RP</b><small>'+fmt(priceSL(x))+' SL</small></div>').join('')+'</section>';
+ }).join('');
+ const replacing=[...selected].filter(id=>{const x=byID.get(id);return x.n===v.n&&x.t===v.t&&!path.includes(x)}).length;
+ modal('最少 RP 路线','<div class="goalBox"><button id="reselect">‹ 重选目标</button><h3>'+escapeHTML(v.name)+'</h3>'+(path.length?
+ '<div class="goalSum"><b>'+fmt(cost)+' RP</b><strong>'+fmt(sl)+' SL</strong><span>'+path.length+' 辆</span></div><p>含目标本身，已扣除单车进度。已购载具计入门槛，已研发但未购仍需购买。银狮按原价计算，不含乘员费用。按当前科技树前置和等级门槛规划。</p>'+rows+
+ '<div class="goalActions"><button class="primary" id="applyGoal">应用路线'+(replacing?' · 替换本线 '+replacing+' 项':'')+'</button>'+(replacing?'<button id="mergeGoal">保留原清单并追加</button>':'')+'</div>':'<p>目标已拥有，无需继续研发或购买。</p>')+'</div>');
+ $('reselect').onclick=()=>{nation=v.n;type=v.t;changeTab();chooseGoal()};
+ function apply(merge){
+  checkpoint();
+  if(!merge)for(const id of selected){const x=byID.get(id);if(x.n===v.n&&x.t===v.t)selected.delete(id)}
+  for(const x of path)selected.add(x.id);
+  sample=false;$('dialog').close();commitSelection();locate(v);toast('已应用路线 · 可撤销');
+ }
+ if(path.length)$('applyGoal').onclick=()=>apply(false);
+ if($('mergeGoal'))$('mergeGoal').onclick=()=>apply(true);
+}
+$('goal').onclick=chooseGoal;
+$('metric').value=['sl','rp'].includes($('mode').value)?$('mode').value:'br';
+$('metric').onchange=()=>{
+ const value=$('metric').value;
+ $('mode').value=value==='br'?read('battleMode','rb'):value;
+ $('mode').dispatchEvent(new Event('change'));
+};
 
 const last=read('current',initial);
 if(!Array.isArray(plans))plans=[];else plans=plans.filter(p=>p&&Array.isArray(p.ids));
