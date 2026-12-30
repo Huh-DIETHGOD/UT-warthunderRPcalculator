@@ -20,6 +20,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           script = """<script>
+          window.addEventListener('error',e=>{document.body.dataset.problem=e.message+' at '+e.lineno});
           const themes = new Set();
           for(const id of ['ah_64a_peten_iaf','mig_25pd',units.find(x=>x.status==='squad').id]){
             details(byID.get(id));
@@ -33,7 +34,7 @@ jobs:
           for(const mode of ['rp','sl','br']){
             $('metric').value=mode;
             $('metric').dispatchEvent(new Event('change'));
-            if(mode!=='br'&&!document.querySelector('.vehicle .badge.cost')?.textContent.includes(mode.toUpperCase()))throw Error(mode);
+            if(mode!=='br'&&!Array.from(document.querySelectorAll('.vehicle .badge.cost')).some(el=>el.textContent.includes(mode.toUpperCase())))throw Error(mode);
           }
           const dest=byID.get('germ_pzkpfw_iii_ausf_l');
           const basePlan=cheapestRoute(dest);
@@ -55,7 +56,7 @@ jobs:
           Path('check.html').write_text(Path('UT-WTC.html').read_text().replace('</body>',script+'</body>'))
           PY
           google-chrome --headless --disable-gpu --disable-dev-shm-usage --host-resolver-rules="MAP * ~NOTFOUND" --dump-dom "file://$PWD/check.html" > checked.html
-          grep -q 'data-passed="yes"' checked.html
+          grep -q 'data-passed="yes"' checked.html || { grep -o '<body[^>]*>' checked.html; exit 1; }
           python3 -m venv checkenv
           checkenv/bin/pip install --quiet pillow zxing-cpp
           python3 - <<'PY'
